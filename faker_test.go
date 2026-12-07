@@ -2,7 +2,6 @@ package faker
 
 import (
 	"context"
-	"math"
 	"net"
 	"net/url"
 	"reflect"
@@ -98,56 +97,6 @@ func TestMake_Int(t *testing.T) {
 	}
 }
 
-func TestMake_Int_WithOptions(t *testing.T) {
-	t.Parallel()
-
-	v := Make[int](t, WithMinIntValue(math.MaxInt-1))
-
-	if v < (math.MaxInt - 1) {
-		t.Fatal("expected value in [math.MaxInt - 1; math.MaxInt]")
-	}
-}
-
-func TestMake_Int8_WithOptions(t *testing.T) {
-	t.Parallel()
-
-	v := Make[int8](t, WithMinInt8Value(math.MaxInt8-1))
-
-	if v < math.MaxInt8-1 {
-		t.Fatal("expected value in [math.MaxInt8 - 1; math.MaxInt8]")
-	}
-}
-
-func TestMake_Int16_WithOptions(t *testing.T) {
-	t.Parallel()
-
-	v := Make[int16](t, WithMinInt16Value(math.MaxInt16-1))
-
-	if v < math.MaxInt16-1 {
-		t.Fatal("expected value in [math.MaxInt16 - 1; math.MaxInt16]")
-	}
-}
-
-func TestMake_Int32_WithOptions(t *testing.T) {
-	t.Parallel()
-
-	v := Make[int32](t, WithMinInt32Value(math.MaxInt32-1))
-
-	if v < math.MaxInt32-1 {
-		t.Fatal("expected value in [math.MaxInt32 - 1; math.MaxInt32]")
-	}
-}
-
-func TestMake_Int64_WithOptions(t *testing.T) {
-	t.Parallel()
-
-	v := Make[int64](t, WithMinInt64Value(math.MaxInt64-1))
-
-	if v < math.MaxInt64-1 {
-		t.Fatal("expected value in [math.MaxInt64 - 1; math.MaxInt64]")
-	}
-}
-
 func TestMake_IPMask(t *testing.T) {
 	t.Parallel()
 
@@ -237,63 +186,102 @@ func TestMake_Uint(t *testing.T) {
 	}
 }
 
-func TestMake_Uint_WithOptions(t *testing.T) {
+func TestMake_Int_WithRange(t *testing.T) {
 	t.Parallel()
 
-	v := Make[uint](t, WithMinUintValue(math.MaxUint-1))
-
-	if v < math.MaxUint-1 {
-		t.Fatal("expected value in [math.MaxUint - 1; math.MaxUint]")
+	v := Make[int](t, WithMinIntValue(10), WithMaxIntValue(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
 	}
 }
 
-func TestMake_Uint8_WithOptions(t *testing.T) {
+func TestMake_Int8_WithRange(t *testing.T) {
 	t.Parallel()
 
-	v := Make[uint8](t, WithMinUint8Value(math.MaxUint8-1))
-
-	if v < math.MaxUint8-1 {
-		t.Fatal("expected value in [math.MaxUint8 - 1; math.MaxUint8]")
+	v := Make[int8](t, WithMinInt8Value(10), WithMaxInt8Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
 	}
 }
 
-func TestMake_Uint16_WithOptions(t *testing.T) {
+func TestMake_Int16_WithRange(t *testing.T) {
 	t.Parallel()
 
-	v := Make[uint16](t, WithMinUint16Value(math.MaxUint16-1))
-
-	if v < math.MaxUint16-1 {
-		t.Fatal("expected value in [math.MaxUint16 - 1; math.MaxUint16]")
+	v := Make[int16](t, WithMinInt16Value(10), WithMaxInt16Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
 	}
 }
 
-func TestMake_Uint32_WithOptions(t *testing.T) {
+func TestMake_Int32_WithRange(t *testing.T) {
 	t.Parallel()
 
-	v := Make[uint32](t, WithMinUint32Value(math.MaxUint32-1))
-
-	if v < math.MaxUint32-1 {
-		t.Fatal("expected value in [math.MaxUint32 - 1; math.MaxUint32]")
+	v := Make[int32](t, WithMinInt32Value(10), WithMaxInt32Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
 	}
 }
 
-func TestMake_Uint64_WithOptions(t *testing.T) {
+func TestMake_Int64_WithRange(t *testing.T) {
 	t.Parallel()
 
-	v := Make[uint64](t, WithMinUint64Value(math.MaxUint64-1))
-
-	if v < math.MaxUint64-1 {
-		t.Fatal("expected value in [math.MaxUint64 - 1; math.MaxUint64]")
+	v := Make[int64](t, WithMinInt64Value(10), WithMaxInt64Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
 	}
 }
 
-func TestMake_Uintptr_WithOptions(t *testing.T) {
+func TestMake_Uint_WithRange(t *testing.T) {
 	t.Parallel()
 
-	v := Make[uintptr](t, WithMinUintptrValue(math.MaxUint-1))
+	v := Make[uint](t, WithMinUintValue(10), WithMaxUintValue(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
+	}
+}
 
-	if v < math.MaxUint-1 {
-		t.Fatal("expected value in [math.MaxUint - 1; math.MaxUint]")
+func TestMake_Uint8_WithRange(t *testing.T) {
+	t.Parallel()
+
+	v := Make[uint8](t, WithMinUint8Value(10), WithMaxUint8Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
+	}
+}
+
+func TestMake_Uint16_WithRange(t *testing.T) {
+	t.Parallel()
+
+	v := Make[uint16](t, WithMinUint16Value(10), WithMaxUint16Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
+	}
+}
+
+func TestMake_Uint32_WithRange(t *testing.T) {
+	t.Parallel()
+
+	v := Make[uint32](t, WithMinUint32Value(10), WithMaxUint32Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
+	}
+}
+
+func TestMake_Uint64_WithRange(t *testing.T) {
+	t.Parallel()
+
+	v := Make[uint64](t, WithMinUint64Value(10), WithMaxUint64Value(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
+	}
+}
+
+func TestMake_Uintptr_WithRange(t *testing.T) {
+	t.Parallel()
+
+	v := Make[uintptr](t, WithMinUintptrValue(10), WithMaxUintptrValue(20))
+	if v < 10 || v > 20 {
+		t.Fatalf("expected value in [10, 20], got %d", v)
 	}
 }
 

@@ -139,6 +139,17 @@ Default values returned by `DefaultOption()`:
 | `MinUint32Value` | Minimum generated `uint32` value; configure with `WithMinUint32Value` | `1` |
 | `MinUint64Value` | Minimum generated `uint64` value; configure with `WithMinUint64Value` | `1` |
 | `MinUintptrValue` | Minimum generated `uintptr` value; configure with `WithMinUintptrValue` | `1` |
+| `MaxIntValue` | Maximum generated `int` value; configure with `WithMaxIntValue` | `math.MaxInt` |
+| `MaxInt8Value` | Maximum generated `int8` value; configure with `WithMaxInt8Value` | `math.MaxInt8` |
+| `MaxInt16Value` | Maximum generated `int16` value; configure with `WithMaxInt16Value` | `math.MaxInt16` |
+| `MaxInt32Value` | Maximum generated `int32` value; configure with `WithMaxInt32Value` | `math.MaxInt32` |
+| `MaxInt64Value` | Maximum generated `int64` value; configure with `WithMaxInt64Value` | `math.MaxInt64` |
+| `MaxUintValue` | Maximum generated `uint` value; configure with `WithMaxUintValue` | `math.MaxUint` |
+| `MaxUint8Value` | Maximum generated `uint8` value; configure with `WithMaxUint8Value` | `math.MaxUint8` |
+| `MaxUint16Value` | Maximum generated `uint16` value; configure with `WithMaxUint16Value` | `math.MaxUint16` |
+| `MaxUint32Value` | Maximum generated `uint32` value; configure with `WithMaxUint32Value` | `math.MaxUint32` |
+| `MaxUint64Value` | Maximum generated `uint64` value; configure with `WithMaxUint64Value` | `math.MaxUint64` |
+| `MaxUintptrValue` | Maximum generated `uintptr` value; configure with `WithMaxUintptrValue` | `math.MaxUint` |
 | `Url.QueryCount` | Number of query parameters to generate for URLs | `2` |
 | `Url.WithUserInfo` | Whether generated URLs include a username and password | `true` |
 | `Url.AllowedDomainZones` | Domain zones used for URL hosts | `[]string{"com", "net", "org", "en", "site"}` |
