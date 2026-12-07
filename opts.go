@@ -87,6 +87,28 @@ type Option struct {
 	MinUint64Value uint64
 	// MinUintptrValue is the minimum value for generated uintptr values.
 	MinUintptrValue uintptr
+	// MaxIntValue is the maximum value for generated int values.
+	MaxIntValue int64
+	// MaxInt8Value is the maximum value for generated int8 values.
+	MaxInt8Value int8
+	// MaxInt16Value is the maximum value for generated int16 values.
+	MaxInt16Value int16
+	// MaxInt32Value is the maximum value for generated int32 values.
+	MaxInt32Value int32
+	// MaxInt64Value is the maximum value for generated int64 values.
+	MaxInt64Value int64
+	// MaxUintValue is the maximum value for generated uint values.
+	MaxUintValue uint
+	// MaxUint8Value is the maximum value for generated uint8 values.
+	MaxUint8Value uint8
+	// MaxUint16Value is the maximum value for generated uint16 values.
+	MaxUint16Value uint16
+	// MaxUint32Value is the maximum value for generated uint32 values.
+	MaxUint32Value uint32
+	// MaxUint64Value is the maximum value for generated uint64 values.
+	MaxUint64Value uint64
+	// MaxUintptrValue is the maximum value for generated uintptr values.
+	MaxUintptrValue uintptr
 
 	// Url is the setting for generating random URL values.
 	Url UrlOption
@@ -191,6 +213,40 @@ func (o Option) validationError() error {
 		errs = append(errs, fmt.Errorf("MinIntValue must be >= math.MinInt"))
 	}
 
+	if o.MinIntValue > o.MaxIntValue {
+		errs = append(errs, fmt.Errorf("MinIntValue must be <= MaxIntValue"))
+	}
+	if o.MinInt8Value > o.MaxInt8Value {
+		errs = append(errs, fmt.Errorf("MinInt8Value must be <= MaxInt8Value"))
+	}
+	if o.MinInt16Value > o.MaxInt16Value {
+		errs = append(errs, fmt.Errorf("MinInt16Value must be <= MaxInt16Value"))
+	}
+	if o.MinInt32Value > o.MaxInt32Value {
+		errs = append(errs, fmt.Errorf("MinInt32Value must be <= MaxInt32Value"))
+	}
+	if o.MinInt64Value > o.MaxInt64Value {
+		errs = append(errs, fmt.Errorf("MinInt64Value must be <= MaxInt64Value"))
+	}
+	if o.MinUintValue > o.MaxUintValue {
+		errs = append(errs, fmt.Errorf("MinUintValue must be <= MaxUintValue"))
+	}
+	if o.MinUint8Value > o.MaxUint8Value {
+		errs = append(errs, fmt.Errorf("MinUint8Value must be <= MaxUint8Value"))
+	}
+	if o.MinUint16Value > o.MaxUint16Value {
+		errs = append(errs, fmt.Errorf("MinUint16Value must be <= MaxUint16Value"))
+	}
+	if o.MinUint32Value > o.MaxUint32Value {
+		errs = append(errs, fmt.Errorf("MinUint32Value must be <= MaxUint32Value"))
+	}
+	if o.MinUint64Value > o.MaxUint64Value {
+		errs = append(errs, fmt.Errorf("MinUint64Value must be <= MaxUint64Value"))
+	}
+	if o.MinUintptrValue > o.MaxUintptrValue {
+		errs = append(errs, fmt.Errorf("MinUintptrValue must be <= MaxUintptrValue"))
+	}
+
 	return errors.Join(errs...)
 }
 
@@ -248,6 +304,17 @@ func DefaultOption() Option {
 		MinUint32Value:  minInt,
 		MinUint64Value:  minInt,
 		MinUintptrValue: minInt,
+		MaxIntValue:     math.MaxInt,
+		MaxInt8Value:    math.MaxInt8,
+		MaxInt16Value:   math.MaxInt16,
+		MaxInt32Value:   math.MaxInt32,
+		MaxInt64Value:   math.MaxInt64,
+		MaxUintValue:    math.MaxUint,
+		MaxUint8Value:   math.MaxUint8,
+		MaxUint16Value:  math.MaxUint16,
+		MaxUint32Value:  math.MaxUint32,
+		MaxUint64Value:  math.MaxUint64,
+		MaxUintptrValue: math.MaxUint,
 	}
 }
 
@@ -413,6 +480,83 @@ func WithMinUint64Value(min uint64) OptionFunc {
 func WithMinUintptrValue(min uintptr) OptionFunc {
 	return func(o *Option) {
 		o.MinUintptrValue = min
+	}
+}
+
+// WithMaxIntValue sets the maximum value for generated int values.
+func WithMaxIntValue(max int64) OptionFunc {
+	return func(o *Option) {
+		o.MaxIntValue = max
+	}
+}
+
+// WithMaxInt8Value sets the maximum value for generated int8 values.
+func WithMaxInt8Value(max int8) OptionFunc {
+	return func(o *Option) {
+		o.MaxInt8Value = max
+	}
+}
+
+// WithMaxInt16Value sets the maximum value for generated int16 values.
+func WithMaxInt16Value(max int16) OptionFunc {
+	return func(o *Option) {
+		o.MaxInt16Value = max
+	}
+}
+
+// WithMaxInt32Value sets the maximum value for generated int32 values.
+func WithMaxInt32Value(max int32) OptionFunc {
+	return func(o *Option) {
+		o.MaxInt32Value = max
+	}
+}
+
+// WithMaxInt64Value sets the maximum value for generated int64 values.
+func WithMaxInt64Value(max int64) OptionFunc {
+	return func(o *Option) {
+		o.MaxInt64Value = max
+	}
+}
+
+// WithMaxUintValue sets the maximum value for generated uint values.
+func WithMaxUintValue(max uint) OptionFunc {
+	return func(o *Option) {
+		o.MaxUintValue = max
+	}
+}
+
+// WithMaxUint8Value sets the maximum value for generated uint8 values.
+func WithMaxUint8Value(max uint8) OptionFunc {
+	return func(o *Option) {
+		o.MaxUint8Value = max
+	}
+}
+
+// WithMaxUint16Value sets the maximum value for generated uint16 values.
+func WithMaxUint16Value(max uint16) OptionFunc {
+	return func(o *Option) {
+		o.MaxUint16Value = max
+	}
+}
+
+// WithMaxUint32Value sets the maximum value for generated uint32 values.
+func WithMaxUint32Value(max uint32) OptionFunc {
+	return func(o *Option) {
+		o.MaxUint32Value = max
+	}
+}
+
+// WithMaxUint64Value sets the maximum value for generated uint64 values.
+func WithMaxUint64Value(max uint64) OptionFunc {
+	return func(o *Option) {
+		o.MaxUint64Value = max
+	}
+}
+
+// WithMaxUintptrValue sets the maximum value for generated uintptr values.
+func WithMaxUintptrValue(max uintptr) OptionFunc {
+	return func(o *Option) {
+		o.MaxUintptrValue = max
 	}
 }
 

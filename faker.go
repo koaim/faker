@@ -6,7 +6,6 @@ package faker
 
 import (
 	"errors"
-	"math"
 	"math/rand/v2"
 	"net"
 	"net/url"
@@ -139,32 +138,32 @@ func fill(v any, opt Option) {
 func fillUint(rv reflect.Value, opt Option) {
 	switch rv.Kind() {
 	case reflect.Uint8:
-		rv.SetUint(randInRange(uint64(opt.MinUint8Value), math.MaxUint8))
+		rv.SetUint(randInRange(uint64(opt.MinUint8Value), uint64(opt.MaxUint8Value)))
 	case reflect.Uint16:
-		rv.SetUint(randInRange(uint64(opt.MinUint16Value), math.MaxUint16))
+		rv.SetUint(randInRange(uint64(opt.MinUint16Value), uint64(opt.MaxUint16Value)))
 	case reflect.Uint32:
-		rv.SetUint(randInRange(uint64(opt.MinUint32Value), math.MaxUint32))
+		rv.SetUint(randInRange(uint64(opt.MinUint32Value), uint64(opt.MaxUint32Value)))
 	case reflect.Uint64:
-		rv.SetUint(randInRange(opt.MinUint64Value, math.MaxUint64))
+		rv.SetUint(randInRange(opt.MinUint64Value, opt.MaxUint64Value))
 	case reflect.Uint:
-		rv.SetUint(randInRange(uint64(opt.MinUintValue), math.MaxUint))
+		rv.SetUint(randInRange(uint64(opt.MinUintValue), uint64(opt.MaxUintValue)))
 	case reflect.Uintptr:
-		rv.SetUint(randInRange(uint64(opt.MinUintptrValue), math.MaxUint))
+		rv.SetUint(randInRange(uint64(opt.MinUintptrValue), uint64(opt.MaxUintptrValue)))
 	}
 }
 
 func fillInt(rv reflect.Value, opt Option) {
 	switch rv.Kind() {
 	case reflect.Int8:
-		rv.SetInt(randInRange(int64(opt.MinInt8Value), math.MaxInt8))
+		rv.SetInt(randInRange(int64(opt.MinInt8Value), int64(opt.MaxInt8Value)))
 	case reflect.Int16:
-		rv.SetInt(randInRange(int64(opt.MinInt16Value), math.MaxInt16))
+		rv.SetInt(randInRange(int64(opt.MinInt16Value), int64(opt.MaxInt16Value)))
 	case reflect.Int32:
-		rv.SetInt(randInRange(int64(opt.MinInt32Value), math.MaxInt32))
+		rv.SetInt(randInRange(int64(opt.MinInt32Value), int64(opt.MaxInt32Value)))
 	case reflect.Int64:
-		rv.SetInt(randInRange(opt.MinInt64Value, math.MaxInt64))
+		rv.SetInt(randInRange(opt.MinInt64Value, opt.MaxInt64Value))
 	case reflect.Int:
-		rv.SetInt(randInRange(opt.MinIntValue, math.MaxInt))
+		rv.SetInt(randInRange(opt.MinIntValue, opt.MaxIntValue))
 	}
 }
 
